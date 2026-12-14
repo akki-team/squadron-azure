@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 0.4.0 · 2026-12-14
+
+- Un agent qui attend une pull request en saisie semi-automatique (auto-complete) apparaît comme une tâche de fond jusqu’à ce qu’Azure DevOps la termine, au lieu de vous attendre ; demande Squadron 0.91
+
 ## 0.3.0 · 2026-11-20
 
 - Ouvrez une pull request depuis la branche poussée d’un agent, en brouillon si vous le souhaitez, avec le bouton Ouvrir une pull request de Squadron
