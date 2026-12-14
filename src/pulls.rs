@@ -188,6 +188,7 @@ pub fn pull_of(found: &Value, statuses: &Value, threads: &Value, me: &str, slug:
             })
             .collect(),
         conflicts: found["mergeStatus"] == "conflicts",
+        auto_merge: !found["autoCompleteSetBy"].is_null(),
         ..Pull::default()
     }
 }
@@ -256,6 +257,7 @@ pub mod tests {
                 ],
                 conflicts: false,
                 mergeable: true,
+                auto_merge: false,
                 ..Pull::default()
             }
         );
@@ -290,6 +292,17 @@ pub mod tests {
         assert_eq!(
             (pull.checks.as_deref(), pull.mergeable),
             (Some("pending"), false)
+        );
+        let mut completing = found.clone();
+        completing["autoCompleteSetBy"] = json!({ "displayName": "Ann", "id": "08c3" });
+        let pull = pull_of(&completing, &statuses, &threads(), "08c3", "o/p/r");
+        assert!(pull.auto_merge);
+        assert_eq!(
+            Pull {
+                auto_merge: false,
+                ..pull
+            },
+            pull_of(&found, &statuses, &threads(), "08c3", "o/p/r")
         );
         let mut draft = found.clone();
         draft["isDraft"] = json!(true);

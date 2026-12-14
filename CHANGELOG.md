@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 · 2026-12-14
+
+- An agent waiting for a pull request with auto-complete set shows as a background task until Azure DevOps completes it, instead of waiting for you; needs Squadron 0.91
+
 ## 0.3.0 · 2026-11-20
 
 - Open a pull request from an agent's pushed branch, as a draft if you like, with Squadron's Open a pull request button
